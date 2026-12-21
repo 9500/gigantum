@@ -1,0 +1,171 @@
+<!--
+    Settings shown in Garmin Connect / Connect IQ (store-installed builds only).
+    The same options are available on the watch: hold UP > Watch Face > Customize.
+-->
+<settings>
+    <setting propertyKey="@Properties.TimeSize" title="@Strings.TimeSizeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.SizeSmall</listEntry>
+            <listEntry value="1">@Strings.SizeMedium</listEntry>
+            <listEntry value="2">@Strings.SizeLarge</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.ShowColon" title="@Strings.ShowColonTitle">
+        <settingConfig type="boolean" />
+    </setting>
+
+    <setting propertyKey="@Properties.LeadingZero" title="@Strings.LeadingZeroTitle">
+        <settingConfig type="boolean" />
+    </setting>
+
+    <setting propertyKey="@Properties.Background" title="@Strings.BackgroundTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ColorBlack</listEntry>
+            <listEntry value="1">@Strings.ColorWhite</listEntry>
+            <listEntry value="2">@Strings.ColorLightGray</listEntry>
+            <listEntry value="3">@Strings.ColorDarkGray</listEntry>
+            <listEntry value="4">@Strings.ColorRed</listEntry>
+            <listEntry value="5">@Strings.ColorDarkRed</listEntry>
+            <listEntry value="6">@Strings.ColorOrange</listEntry>
+            <listEntry value="7">@Strings.ColorAmber</listEntry>
+            <listEntry value="8">@Strings.ColorYellow</listEntry>
+            <listEntry value="9">@Strings.ColorGreen</listEntry>
+            <listEntry value="10">@Strings.ColorDarkGreen</listEntry>
+            <listEntry value="11">@Strings.ColorTeal</listEntry>
+            <listEntry value="12">@Strings.ColorCyan</listEntry>
+            <listEntry value="13">@Strings.ColorSkyBlue</listEntry>
+            <listEntry value="14">@Strings.ColorBlue</listEntry>
+            <listEntry value="15">@Strings.ColorPurple</listEntry>
+            <listEntry value="16">@Strings.ColorMagenta</listEntry>
+            <listEntry value="17">@Strings.ColorPink</listEntry>
+            <listEntry value="18">@Strings.ColorDarkBlue</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.HoursColor" title="@Strings.HoursColorTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ColorBlack</listEntry>
+            <listEntry value="1">@Strings.ColorWhite</listEntry>
+            <listEntry value="2">@Strings.ColorLightGray</listEntry>
+            <listEntry value="3">@Strings.ColorDarkGray</listEntry>
+            <listEntry value="4">@Strings.ColorRed</listEntry>
+            <listEntry value="5">@Strings.ColorDarkRed</listEntry>
+            <listEntry value="6">@Strings.ColorOrange</listEntry>
+            <listEntry value="7">@Strings.ColorAmber</listEntry>
+            <listEntry value="8">@Strings.ColorYellow</listEntry>
+            <listEntry value="9">@Strings.ColorGreen</listEntry>
+            <listEntry value="10">@Strings.ColorDarkGreen</listEntry>
+            <listEntry value="11">@Strings.ColorTeal</listEntry>
+            <listEntry value="12">@Strings.ColorCyan</listEntry>
+            <listEntry value="13">@Strings.ColorSkyBlue</listEntry>
+            <listEntry value="14">@Strings.ColorBlue</listEntry>
+            <listEntry value="15">@Strings.ColorPurple</listEntry>
+            <listEntry value="16">@Strings.ColorMagenta</listEntry>
+            <listEntry value="17">@Strings.ColorPink</listEntry>
+            <listEntry value="18">@Strings.ColorDarkBlue</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.MinutesColor" title="@Strings.MinutesColorTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ColorBlack</listEntry>
+            <listEntry value="1">@Strings.ColorWhite</listEntry>
+            <listEntry value="2">@Strings.ColorLightGray</listEntry>
+            <listEntry value="3">@Strings.ColorDarkGray</listEntry>
+            <listEntry value="4">@Strings.ColorRed</listEntry>
+            <listEntry value="5">@Strings.ColorDarkRed</listEntry>
+            <listEntry value="6">@Strings.ColorOrange</listEntry>
+            <listEntry value="7">@Strings.ColorAmber</listEntry>
+            <listEntry value="8">@Strings.ColorYellow</listEntry>
+            <listEntry value="9">@Strings.ColorGreen</listEntry>
+            <listEntry value="10">@Strings.ColorDarkGreen</listEntry>
+            <listEntry value="11">@Strings.ColorTeal</listEntry>
+            <listEntry value="12">@Strings.ColorCyan</listEntry>
+            <listEntry value="13">@Strings.ColorSkyBlue</listEntry>
+            <listEntry value="14">@Strings.ColorBlue</listEntry>
+            <listEntry value="15">@Strings.ColorPurple</listEntry>
+            <listEntry value="16">@Strings.ColorMagenta</listEntry>
+            <listEntry value="17">@Strings.ColorPink</listEntry>
+            <listEntry value="18">@Strings.ColorDarkBlue</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.DateFormat" title="@Strings.DateFormatTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.DateDowMonDay</listEntry>
+            <listEntry value="1">@Strings.DateDowMD</listEntry>
+            <listEntry value="2">@Strings.DateDowMDY</listEntry>
+            <listEntry value="3">@Strings.DateDowDayMon</listEntry>
+            <listEntry value="4">@Strings.DateDowDM</listEntry>
+            <listEntry value="5">@Strings.DateDowDMY</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.LeftField" title="@Strings.LeftFieldTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldOff</listEntry>
+            <listEntry value="1">@Strings.FieldSteps</listEntry>
+            <listEntry value="2">@Strings.FieldCalories</listEntry>
+            <listEntry value="3">@Strings.FieldDistanceMi</listEntry>
+            <listEntry value="4">@Strings.FieldDistanceKm</listEntry>
+            <listEntry value="5">@Strings.FieldBattery</listEntry>
+            <listEntry value="6">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldActiveDay</listEntry>
+            <listEntry value="9">@Strings.FieldActiveWeek</listEntry>
+            <listEntry value="10">@Strings.FieldBatteryDays</listEntry>
+            <listEntry value="11">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="12">@Strings.FieldStress</listEntry>
+            <listEntry value="13">@Strings.FieldSun</listEntry>
+            <listEntry value="14">@Strings.FieldTemperature</listEntry>
+            <listEntry value="15">@Strings.FieldAltitude</listEntry>
+            <listEntry value="16">@Strings.FieldRecovery</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.RightField" title="@Strings.RightFieldTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldOff</listEntry>
+            <listEntry value="1">@Strings.FieldSteps</listEntry>
+            <listEntry value="2">@Strings.FieldCalories</listEntry>
+            <listEntry value="3">@Strings.FieldDistanceMi</listEntry>
+            <listEntry value="4">@Strings.FieldDistanceKm</listEntry>
+            <listEntry value="5">@Strings.FieldBattery</listEntry>
+            <listEntry value="6">@Strings.FieldHeartRate</listEntry>
+            <listEntry value="7">@Strings.FieldFloors</listEntry>
+            <listEntry value="8">@Strings.FieldActiveDay</listEntry>
+            <listEntry value="9">@Strings.FieldActiveWeek</listEntry>
+            <listEntry value="10">@Strings.FieldBatteryDays</listEntry>
+            <listEntry value="11">@Strings.FieldBodyBattery</listEntry>
+            <listEntry value="12">@Strings.FieldStress</listEntry>
+            <listEntry value="13">@Strings.FieldSun</listEntry>
+            <listEntry value="14">@Strings.FieldTemperature</listEntry>
+            <listEntry value="15">@Strings.FieldAltitude</listEntry>
+            <listEntry value="16">@Strings.FieldRecovery</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.RightPanel" title="@Strings.RightPanelTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.PanelOff</listEntry>
+            <listEntry value="1">@Strings.PanelHeartRate</listEntry>
+            <listEntry value="2">@Strings.PanelNotifications</listEntry>
+            <listEntry value="3">@Strings.PanelSeconds</listEntry>
+            <listEntry value="4">@Strings.PanelBattery</listEntry>
+            <listEntry value="5">@Strings.PanelBodyBattery</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.BluetoothIcon" title="@Strings.BluetoothIconTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.BluetoothOff</listEntry>
+            <listEntry value="1">@Strings.BluetoothConnected</listEntry>
+            <listEntry value="2">@Strings.BluetoothDisconnected</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.ShowDnd" title="@Strings.ShowDndTitle">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

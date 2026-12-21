@@ -1,0 +1,18 @@
+<!--
+    Defaults. Keys, order and ranges must match Config.mc.
+    List values are indexes into the option lists in strings.xml.
+-->
+<properties>
+    <property id="TimeSize" type="number">1</property>
+    <property id="ShowColon" type="boolean">false</property>
+    <property id="LeadingZero" type="boolean">true</property>
+    <property id="Background" type="number">0</property>
+    <property id="HoursColor" type="number">2</property>
+    <property id="MinutesColor" type="number">7</property>
+    <property id="DateFormat" type="number">0</property>
+    <property id="LeftField" type="number">1</property>
+    <property id="RightField" type="number">5</property>
+    <property id="RightPanel" type="number">1</property>
+    <property id="BluetoothIcon" type="number">1</property>
+    <property id="ShowDnd" type="boolean">true</property>
+</properties>

@@ -1,0 +1,84 @@
+<strings>
+    <string id="AppName">Gigantum</string>
+    <string id="SettingsTitle">Gigantum</string>
+
+    <!-- Setting titles -->
+    <string id="TimeSizeTitle">Time size</string>
+    <string id="ShowColonTitle">Separator (:)</string>
+    <string id="LeadingZeroTitle">Leading zero</string>
+    <string id="BackgroundTitle">Background</string>
+    <string id="HoursColorTitle">Hours color</string>
+    <string id="MinutesColorTitle">Minutes color</string>
+    <string id="DateFormatTitle">Date format</string>
+    <string id="LeftFieldTitle">Left field</string>
+    <string id="RightFieldTitle">Right field</string>
+    <string id="RightPanelTitle">Right panel</string>
+    <string id="BluetoothIconTitle">Bluetooth icon</string>
+    <string id="ShowDndTitle">Do not disturb icon</string>
+
+    <!-- Time size -->
+    <string id="SizeSmall">Small</string>
+    <string id="SizeMedium">Medium</string>
+    <string id="SizeLarge">Large</string>
+
+    <!-- Colors, in the order of Config.PALETTE -->
+    <string id="ColorBlack">Black</string>
+    <string id="ColorWhite">White</string>
+    <string id="ColorLightGray">Light gray</string>
+    <string id="ColorDarkGray">Dark gray</string>
+    <string id="ColorRed">Red</string>
+    <string id="ColorDarkRed">Dark red</string>
+    <string id="ColorOrange">Orange</string>
+    <string id="ColorAmber">Amber</string>
+    <string id="ColorYellow">Yellow</string>
+    <string id="ColorGreen">Green</string>
+    <string id="ColorDarkGreen">Dark green</string>
+    <string id="ColorTeal">Teal</string>
+    <string id="ColorCyan">Cyan</string>
+    <string id="ColorSkyBlue">Sky blue</string>
+    <string id="ColorBlue">Blue</string>
+    <string id="ColorPurple">Purple</string>
+    <string id="ColorMagenta">Magenta</string>
+    <string id="ColorPink">Pink</string>
+    <string id="ColorDarkBlue">Dark blue</string>
+
+    <!-- Date formats, shown as examples -->
+    <string id="DateDowMonDay">SAT, OCT 13</string>
+    <string id="DateDowMD">SAT, 10.13</string>
+    <string id="DateDowMDY">SAT, 10.13.18</string>
+    <string id="DateDowDayMon">SAT, 13 OCT</string>
+    <string id="DateDowDM">SAT, 13.10</string>
+    <string id="DateDowDMY">SAT, 13.10.18</string>
+
+    <!-- Data fields, in the order of the F_* constants -->
+    <string id="FieldOff">Off</string>
+    <string id="FieldSteps">Steps</string>
+    <string id="FieldCalories">Calories</string>
+    <string id="FieldDistanceMi">Distance (miles)</string>
+    <string id="FieldDistanceKm">Distance (km)</string>
+    <string id="FieldBattery">Battery level</string>
+    <string id="FieldHeartRate">Heart rate</string>
+    <string id="FieldFloors">Floors climbed</string>
+    <string id="FieldActiveDay">Active minutes today</string>
+    <string id="FieldActiveWeek">Active minutes this week</string>
+    <string id="FieldBatteryDays">Battery days left</string>
+    <string id="FieldBodyBattery">Body Battery</string>
+    <string id="FieldStress">Stress</string>
+    <string id="FieldSun">Sunrise / sunset</string>
+    <string id="FieldTemperature">Temperature</string>
+    <string id="FieldAltitude">Altitude</string>
+    <string id="FieldRecovery">Recovery time</string>
+
+    <!-- Right panel, in the order of the P_* constants -->
+    <string id="PanelOff">Off</string>
+    <string id="PanelHeartRate">Heart rate</string>
+    <string id="PanelNotifications">Notifications</string>
+    <string id="PanelSeconds">Seconds</string>
+    <string id="PanelBattery">Battery level</string>
+    <string id="PanelBodyBattery">Body Battery</string>
+
+    <!-- Bluetooth icon -->
+    <string id="BluetoothOff">Off</string>
+    <string id="BluetoothConnected">When connected</string>
+    <string id="BluetoothDisconnected">When disconnected</string>
+</strings>

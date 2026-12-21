@@ -1,0 +1,13 @@
+# Build output
+bin/
+*.prg
+*.iq
+__pycache__/
+
+# Garmin Connect IQ SDK agreement (saved by the SDK manager, not part of the project)
+agreement*
+
+# Comparison images that contain the original Gigantus screenshots and a personal photo
+mockups/03-compare-with-original.png
+mockups/05-fenix7-vs-original.png
+mockups/06-photo-of-original.png
