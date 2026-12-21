@@ -1,0 +1,15 @@
+info face="Gigantum TimeWL" size=183 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=183 base=183 scaleW=502 scaleH=367 pages=1 packed=0 alphaChnl=0 redChnl=0 greenChnl=0 blueChnl=0
+page id=0 file="TimeWL.png"
+chars count=11
+char id=48    x=0     y=0     width=71    height=183   xoffset=0     yoffset=0     xadvance=71    page=0  chnl=15
+char id=49    x=72    y=0     width=67    height=183   xoffset=0     yoffset=0     xadvance=67    page=0  chnl=15
+char id=50    x=140   y=0     width=71    height=183   xoffset=0     yoffset=0     xadvance=71    page=0  chnl=15
+char id=51    x=212   y=0     width=71    height=183   xoffset=0     yoffset=0     xadvance=71    page=0  chnl=15
+char id=52    x=284   y=0     width=77    height=183   xoffset=0     yoffset=0     xadvance=77    page=0  chnl=15
+char id=53    x=362   y=0     width=68    height=183   xoffset=0     yoffset=0     xadvance=68    page=0  chnl=15
+char id=54    x=431   y=0     width=71    height=183   xoffset=0     yoffset=0     xadvance=71    page=0  chnl=15
+char id=55    x=0     y=184   width=71    height=183   xoffset=0     yoffset=0     xadvance=71    page=0  chnl=15
+char id=56    x=72    y=184   width=71    height=183   xoffset=0     yoffset=0     xadvance=71    page=0  chnl=15
+char id=57    x=144   y=184   width=71    height=183   xoffset=0     yoffset=0     xadvance=71    page=0  chnl=15
+char id=58    x=216   y=184   width=24    height=183   xoffset=0     yoffset=0     xadvance=24    page=0  chnl=15

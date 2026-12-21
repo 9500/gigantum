@@ -4,16 +4,20 @@ import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
+import Toybox.Weather;
 
 //! Draws the face: date on top, giant two-color time in the middle, two data
 //! fields below, status icons on the left and a small tab on the right edge.
 //! Sizes and positions come from a table generated per screen size together
-//! with the fonts (tools/make_fonts.py), so 240/260/280 px screens share this
-//! code and tools/preview.py can draw exactly the same picture.
+//! with the fonts (tools/make_fonts.py), so every screen size shares this
+//! code and tools/preview.py can draw exactly the same picture. The table
+//! describes a square as wide as the shorter side of the screen, which is
+//! centred on screens that are not square.
 class GigantumView extends WatchUi.WatchFace {
 
     // Characters of the icon font (see ICONS in tools/make_fonts.py)
@@ -58,6 +62,25 @@ class GigantumView extends WatchUi.WatchFace {
         L_FONTS             // then, per time font: date baseline, data field baseline, nudge
     }
 
+    // The extra values. On watches with complications (API 4.2 and later)
+    // they come from there; older ones fall back to other sources.
+    private enum {
+        K_BODY_BATTERY,
+        K_STRESS,
+        K_SUNRISE,          // seconds after midnight
+        K_SUNSET,
+        K_TEMPERATURE,      // degrees Celsius
+        K_ALTITUDE,         // meters
+        K_RECOVERY          // minutes
+    }
+
+    //! Values read without complications, kept for the minute they were read in.
+    private var _fallbacks as Dictionary<Number, Numeric?> = {};
+    private var _fallbackMinute as Number = -1;
+
+    //! Rows the layout square is pushed down by on screens taller than wide.
+    private var _oy as Number = 0;
+
     private var _layout as Array<Number>?;
     private var _timeFont as FontType?;
     private var _timeFontIndex as Number = -1;
@@ -65,12 +88,14 @@ class GigantumView extends WatchUi.WatchFace {
     private var _iconFont as FontType?;
 
     //! Latest values of the complications in use, keyed by complication type.
+    (:complications)
     private var _complications as Dictionary<Number, Complications.Value?> = {};
 
     private var _dateText as String = "";
     private var _dateKey as Number = -1;
 
-    //! Right panel rectangle [x, y, width, height], for once-a-second updates.
+    //! Where the right panel's value is: [x, y of the text line, width], for
+    //! once-a-second updates.
     private var _panel as Array<Number>?;
     private var _partialUpdatesAllowed as Boolean = true;
     private var _asleep as Boolean = false;
@@ -113,9 +138,32 @@ class GigantumView extends WatchUi.WatchFace {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var bg = Config.color(Config.BACKGROUND);
-        var fg = Config.isDark(bg) ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+        var hoursColor = Config.color(Config.HOURS);
+        var minutesColor = Config.color(Config.MINUTES);
         var device = System.getDeviceSettings();
         var clock = System.getClockTime();
+        var oy = h > w ? (h - w) / 2 : 0;
+        _oy = oy;
+
+        // Always-on mode of an AMOLED screen: black background, the time and
+        // the date only, and most rows left dark (see dimForAlwaysOn).
+        var alwaysOn = _asleep && (device has :requiresBurnInProtection)
+            && device.requiresBurnInProtection;
+        if (alwaysOn) {
+            bg = Graphics.COLOR_BLACK;
+            if (hoursColor == Graphics.COLOR_BLACK) {
+                hoursColor = 0xAAAAAA;
+            }
+            if (minutesColor == Graphics.COLOR_BLACK) {
+                minutesColor = 0xAAAAAA;
+            }
+        }
+        var fg = Config.isDark(bg) ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+
+        if (clock.min != _fallbackMinute) {
+            _fallbackMinute = clock.min;
+            _fallbacks = {};
+        }
 
         dc.clearClip();
         dc.setColor(bg, bg);
@@ -132,10 +180,10 @@ class GigantumView extends WatchUi.WatchFace {
         var left = Graphics.TEXT_JUSTIFY_LEFT;
 
         // Status icons first, at the left edge.
-        var showDnd = s[Config.DND] == 1 && device.doNotDisturb;
+        var showDnd = !alwaysOn && s[Config.DND] == 1 && device.doNotDisturb;
         var bluetooth = s[Config.BLUETOOTH];
-        var showBluetooth = (bluetooth == Config.BT_CONNECTED && device.phoneConnected)
-            || (bluetooth == Config.BT_DISCONNECTED && !device.phoneConnected);
+        var showBluetooth = !alwaysOn && ((bluetooth == Config.BT_CONNECTED && device.phoneConnected)
+            || (bluetooth == Config.BT_DISCONNECTED && !device.phoneConnected));
         var iconRight = drawStatusIcons(dc, iconFont, l, showDnd, showBluetooth, h, bg);
 
         // Time. Every character is placed individually: the digits are not all
@@ -165,14 +213,36 @@ class GigantumView extends WatchUi.WatchFace {
             x = iconRight + 1;      // keep clear of the status icons
         }
         var timeY = (h - dc.getFontHeight(timeFont)) / 2 + FONT_DY;
+
+        // Watches with a second small display in a corner of the screen (the
+        // Instinct family): the time moves down to clear it, taking the data
+        // fields with it, the date is centred in the space beside it, and the
+        // right panel's value is shown in that display instead of in a tab.
+        var dateCentre = w / 2;
+        var statusBaseline = l[perFont + 1] + oy;
+        var sub = subscreen();
+        if (sub != null) {
+            var shift = sub[1] + sub[3] + 2 - timeY;
+            if (shift > 0) {
+                timeY += shift;
+                statusBaseline += shift;
+                if (statusBaseline > h - 4) {
+                    statusBaseline = h - 4;
+                }
+            }
+            if (sub[0] > w / 2) {
+                dateCentre = sub[0] / 2 + 2;
+            }
+        }
+
         var hoursLength = hh.length();
-        dc.setColor(Config.color(Config.HOURS), Graphics.COLOR_TRANSPARENT);
+        dc.setColor(hoursColor, Graphics.COLOR_TRANSPARENT);
         for (var i = 0; i < count; i++) {
             if (i > 0) {
                 x += gapBefore(l, chars[i - 1], chars[i], !colon);
             }
             if (i == hoursLength) {
-                dc.setColor(Config.color(Config.MINUTES), Graphics.COLOR_TRANSPARENT);
+                dc.setColor(minutesColor, Graphics.COLOR_TRANSPARENT);
             }
             var digit = chars[i].toString();
             dc.drawText(x, timeY, timeFont, digit, left);
@@ -182,11 +252,27 @@ class GigantumView extends WatchUi.WatchFace {
         // Date above and data fields below, on baselines that go with the time font.
         dc.setColor(fg, Graphics.COLOR_TRANSPARENT);
         var date = dateText();
-        dc.drawText(w / 2 - dc.getTextWidthInPixels(date, textFont) / 2,
-            l[perFont] - l[L_TEXT_BASE] + FONT_DY, textFont, date, left);
-        drawStatusBar(dc, device, clock, textFont, iconFont, l, w, l[perFont + 1]);
+        dc.drawText(dateCentre - dc.getTextWidthInPixels(date, textFont) / 2,
+            l[perFont] + oy - l[L_TEXT_BASE] + FONT_DY, textFont, date, left);
 
-        drawPanel(dc, device, clock.sec, textFont, iconFont, l, w, h, bg, fg);
+        if (alwaysOn) {
+            _panel = null;
+            dimForAlwaysOn(dc, w, h, clock.min);
+        } else {
+            drawStatusBar(dc, device, clock, textFont, iconFont, l, w, statusBaseline);
+            drawPanel(dc, device, clock.sec, textFont, iconFont, l, bg, fg, sub);
+        }
+    }
+
+    //! AMOLED screens only allow a small part of the screen to be lit in
+    //! always-on mode, and no pixel to stay lit for long. The digits alone
+    //! are more than that, so three rows of every four are blacked out, and
+    //! the rows that stay lit change every minute.
+    private function dimForAlwaysOn(dc as Dc, w as Number, h as Number, minute as Number) as Void {
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        for (var y = minute % 4 - 3; y < h; y += 4) {
+            dc.fillRectangle(0, y, w, 3);
+        }
     }
 
     //! Called every second in low power mode. Only the seconds in the right
@@ -199,16 +285,43 @@ class GigantumView extends WatchUi.WatchFace {
         }
         var l = layout();
         var bg = Config.color(Config.BACKGROUND);
-        var x = panel[0] + 1 + l[L_PANEL_PAD_L];
-        var y = l[L_PANEL_BASELINE] - l[L_TEXT_BASE] + FONT_DY;
+        var x = panel[0];
+        var y = panel[1];
         // The digits' rows, with one to spare above and below.
-        dc.setClip(x, y + l[L_TEXT_BASE] - l[L_CAP] - 1, panel[0] + panel[2] - x, l[L_CAP] + 3);
+        dc.setClip(x, y + l[L_TEXT_BASE] - l[L_CAP] - 1, panel[2], l[L_CAP] + 3);
         dc.setColor(bg, bg);
         dc.clear();
         dc.setColor(Config.isDark(bg) ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, loadTextFont(), System.getClockTime().sec.format("%02d"), Graphics.TEXT_JUSTIFY_LEFT);
         dc.clearClip();
     }
+
+    //! The small second display, on watches that have one: [x, y, width, height].
+    (:subscreen)
+    private function subscreen() as [Number, Number, Number, Number]? {
+        var box = WatchUi.getSubscreen();
+        if (box != null) {
+            var x = box.x;
+            var y = box.y;
+            var height = box.height;
+            var width = box.width;
+            if (x != null && y != null && width != null && height != null) {
+                return [x, y, width, height];
+            }
+        }
+        return null;
+    }
+
+    (:nosubscreen)
+    private function subscreen() as [Number, Number, Number, Number]? {
+        return null;
+    }
+
+    // Watches with a second display have a screen that shows black and white only.
+    (:subscreen)
+    private const MONOCHROME = true;
+    (:nosubscreen)
+    private const MONOCHROME = false;
 
     private function layout() as Array<Number> {
         var table = _layout;
@@ -320,8 +433,9 @@ class GigantumView extends WatchUi.WatchFace {
         }
         var y = (h - group) / 2 + FONT_DY;
         var justify = Graphics.TEXT_JUSTIFY_LEFT;
+        var plain = Config.isDark(bg) ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
         if (showDnd) {
-            dc.setColor(0xFF0000, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(MONOCHROME ? plain : 0xFF0000, Graphics.COLOR_TRANSPARENT);
             dc.drawText(x, y, iconFont, ICON_DND, justify);
             y += l[L_BELL_H] + l[L_ICON_SPACE];
         }
@@ -335,8 +449,12 @@ class GigantumView extends WatchUi.WatchFace {
                 badge = 0xAA0000;
                 rune = 0xFFFFFF;
             }
-            dc.setColor(badge, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x, y, iconFont, ICON_BLUETOOTH_BADGE, justify);
+            if (MONOCHROME) {
+                rune = plain;       // no badge: just the rune
+            } else {
+                dc.setColor(badge, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(x, y, iconFont, ICON_BLUETOOTH_BADGE, justify);
+            }
             dc.setColor(rune, Graphics.COLOR_TRANSPARENT);
             dc.drawText(x, y, iconFont, ICON_BLUETOOTH, justify);
         }
@@ -400,8 +518,10 @@ class GigantumView extends WatchUi.WatchFace {
     //! screen edge, as wide as its content needs, vertically centred, and
     //! drawn over the last digit.
     private function drawPanel(dc as Dc, device as System.DeviceSettings, seconds as Number,
-            textFont as FontType, iconFont as FontType, l as Array<Number>, w as Number, h as Number,
-            bg as Number, fg as Number) as Void {
+            textFont as FontType, iconFont as FontType, l as Array<Number>,
+            bg as Number, fg as Number, sub as [Number, Number, Number, Number]?) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
         var mode = Config.v[Config.PANEL];
         _panel = null;
         if (mode == Config.P_OFF) {
@@ -427,7 +547,7 @@ class GigantumView extends WatchUi.WatchFace {
             text = batteryPercent().toString() + "%";
         } else {
             icon = ICON_BODY_BATTERY;
-            var bb = complicationNumber(Complications.COMPLICATION_TYPE_BODY_BATTERY);
+            var bb = extra(K_BODY_BATTERY);
             if (bb != null) {
                 text = bb.toNumber().toString();
             }
@@ -437,35 +557,35 @@ class GigantumView extends WatchUi.WatchFace {
         if (icon != null) {
             content += dc.getTextWidthInPixels(icon, iconFont) + l[L_PANEL_ICON_GAP];
         }
-        var width = 1 + l[L_PANEL_PAD_L] + content + l[L_PANEL_PAD_R];
-        var height = l[L_PANEL_H];
-        var panel = [w - width, (h - height) / 2, width, height] as Array<Number>;
-        _panel = panel;
-        paintPanel(dc, l, panel, icon, text, textFont, iconFont, bg, fg);
-    }
-
-    //! The tab is two glyphs: its solid shape in the background color, which
-    //! hides the digit behind it, and its one pixel outline. Both run off the
-    //! right edge of the screen.
-    private function paintPanel(dc as Dc, l as Array<Number>, panel as Array<Number>, icon as String?,
-            text as String, textFont as FontType, iconFont as FontType, bg as Number, fg as Number) as Void {
-        var x = panel[0];
-        var y = panel[1] + FONT_DY;
-        var grey = Config.isDark(bg) ? 0xAAAAAA : 0x555555;
         var justify = Graphics.TEXT_JUSTIFY_LEFT;
-        dc.setColor(bg, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, y, iconFont, ICON_PANEL, justify);
-        dc.setColor(grey, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, y, iconFont, ICON_PANEL_OUTLINE, justify);
-
-        x += 1 + l[L_PANEL_PAD_L];
-        y = l[L_PANEL_BASELINE] - l[L_TEXT_BASE] + FONT_DY;
+        var x;
+        var y;
+        if (sub != null) {
+            // Centred in the second display.
+            x = sub[0] + (sub[2] - content) / 2;
+            y = sub[1] + (sub[3] + l[L_CAP]) / 2 - l[L_TEXT_BASE] + FONT_DY;
+            dc.setColor(fg, Graphics.COLOR_TRANSPARENT);
+        } else {
+            // The tab is two glyphs: its solid shape in the background color,
+            // which hides the digit behind it, and its one pixel outline. Both
+            // run off the right edge of the screen.
+            var width = 1 + l[L_PANEL_PAD_L] + content + l[L_PANEL_PAD_R];
+            x = w - width;
+            y = (h - l[L_PANEL_H]) / 2 + FONT_DY;
+            dc.setColor(bg, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x, y, iconFont, ICON_PANEL, justify);
+            dc.setColor(Config.isDark(bg) ? 0xAAAAAA : 0x555555, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x, y, iconFont, ICON_PANEL_OUTLINE, justify);
+            x += 1 + l[L_PANEL_PAD_L];
+            y = l[L_PANEL_BASELINE] + _oy - l[L_TEXT_BASE] + FONT_DY;
+        }
         if (icon != null) {
             dc.drawText(x, y, iconFont, icon, justify);
             x += dc.getTextWidthInPixels(icon, iconFont) + l[L_PANEL_ICON_GAP];
         }
         dc.setColor(fg, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, textFont, text, justify);
+        _panel = [x, y, dc.getTextWidthInPixels(text, textFont)] as Array<Number>;
     }
 
     // ---------------------------------------------------------------------
@@ -528,21 +648,21 @@ class GigantumView extends WatchUi.WatchFace {
             }
         } else if (id == Config.F_BODY_BATTERY) {
             icon = ICON_BODY_BATTERY;
-            var bodyBattery = complicationNumber(Complications.COMPLICATION_TYPE_BODY_BATTERY);
+            var bodyBattery = extra(K_BODY_BATTERY);
             if (bodyBattery != null) {
                 text = bodyBattery.toNumber().toString();
             }
         } else if (id == Config.F_STRESS) {
             icon = ICON_STRESS;
-            var stress = complicationNumber(Complications.COMPLICATION_TYPE_STRESS);
+            var stress = extra(K_STRESS);
             if (stress != null) {
                 text = stress.toNumber().toString();
             }
         } else if (id == Config.F_SUN) {
             // Whichever comes next: sunset during the day, sunrise otherwise.
             icon = ICON_SUNRISE;
-            var sunrise = complicationNumber(Complications.COMPLICATION_TYPE_SUNRISE);
-            var sunset = complicationNumber(Complications.COMPLICATION_TYPE_SUNSET);
+            var sunrise = extra(K_SUNRISE);
+            var sunset = extra(K_SUNSET);
             if (sunrise != null && sunset != null) {
                 var now = clock.hour * 3600 + clock.min * 60;
                 var next = sunrise.toNumber();
@@ -560,7 +680,7 @@ class GigantumView extends WatchUi.WatchFace {
                 text = hour.toString() + ":" + ((next % 3600) / 60).format("%02d");
             }
         } else if (id == Config.F_TEMPERATURE) {
-            var celsius = complicationNumber(Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE);
+            var celsius = extra(K_TEMPERATURE);
             if (celsius != null) {
                 var degrees = celsius.toFloat();
                 if (device.temperatureUnits == System.UNIT_STATUTE) {
@@ -569,7 +689,7 @@ class GigantumView extends WatchUi.WatchFace {
                 text = Math.round(degrees).toNumber().toString() + "°";
             }
         } else if (id == Config.F_ALTITUDE) {
-            var meters = complicationNumber(Complications.COMPLICATION_TYPE_ALTITUDE);
+            var meters = extra(K_ALTITUDE);
             if (meters != null) {
                 text = device.elevationUnits == System.UNIT_STATUTE
                     ? Math.round(meters.toFloat() * 3.28084).toNumber().toString() + "ft"
@@ -577,7 +697,7 @@ class GigantumView extends WatchUi.WatchFace {
             }
         } else if (id == Config.F_RECOVERY) {
             icon = ICON_RECOVERY;
-            var minutes = complicationNumber(Complications.COMPLICATION_TYPE_RECOVERY_TIME);
+            var minutes = extra(K_RECOVERY);
             if (minutes != null) {
                 text = ((minutes.toNumber() + 59) / 60).toString() + "h";
             }
@@ -602,68 +722,187 @@ class GigantumView extends WatchUi.WatchFace {
     }
 
     // ---------------------------------------------------------------------
-    // Complications: the Fenix 7 extras (Body Battery, stress, sun times,
-    // temperature, altitude, recovery) arrive through this system.
+    // The extras (Body Battery, stress, sun times, temperature, altitude,
+    // recovery). Watches with API 4.2 or later deliver them as complications;
+    // on older ones, and when a complication has no value, they are read
+    // from the sensor history, the weather and the activity data instead.
     // ---------------------------------------------------------------------
 
-    //! Subscribe to the complications the current settings need.
+    private function extra(kind as Number) as Numeric? {
+        var value = complicationValue(kind);
+        if (value != null) {
+            return value;
+        }
+        if (!_fallbacks.hasKey(kind)) {
+            try {
+                value = fallback(kind);
+            } catch (e) {
+                // not available on this watch: the field shows "--"
+            }
+            _fallbacks[kind] = value;
+        }
+        return _fallbacks[kind];
+    }
+
+    (:complications)
+    private function complicationValue(kind as Number) as Numeric? {
+        var value = _complications.get(complicationType(kind) as Number);
+        if (value instanceof Number || value instanceof Float
+                || value instanceof Long || value instanceof Double) {
+            return value;
+        }
+        return null;
+    }
+
+    (:nocomplications)
+    private function complicationValue(kind as Number) as Numeric? {
+        return null;
+    }
+
+    (:complications)
+    private function complicationType(kind as Number) as Complications.Type {
+        if (kind == K_BODY_BATTERY) {
+            return Complications.COMPLICATION_TYPE_BODY_BATTERY;
+        } else if (kind == K_STRESS) {
+            return Complications.COMPLICATION_TYPE_STRESS;
+        } else if (kind == K_SUNRISE) {
+            return Complications.COMPLICATION_TYPE_SUNRISE;
+        } else if (kind == K_SUNSET) {
+            return Complications.COMPLICATION_TYPE_SUNSET;
+        } else if (kind == K_TEMPERATURE) {
+            return Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE;
+        } else if (kind == K_ALTITUDE) {
+            return Complications.COMPLICATION_TYPE_ALTITUDE;
+        }
+        return Complications.COMPLICATION_TYPE_RECOVERY_TIME;
+    }
+
+    private function fallback(kind as Number) as Numeric? {
+        if (kind == K_BODY_BATTERY || kind == K_STRESS) {
+            return historyValue(kind);
+        } else if (kind == K_SUNRISE || kind == K_SUNSET || kind == K_TEMPERATURE) {
+            return weatherValue(kind);
+        } else if (kind == K_ALTITUDE) {
+            var activity = Activity.getActivityInfo();
+            return activity != null ? activity.altitude : null;
+        }
+        return recoveryMinutes();
+    }
+
+    //! Body Battery or stress: the most recent sample of the sensor history.
+    (:history)
+    private function historyValue(kind as Number) as Numeric? {
+        var history = kind == K_BODY_BATTERY
+            ? SensorHistory.getBodyBatteryHistory({:period => 1})
+            : SensorHistory.getStressHistory({:period => 1});
+        var sample = history.next();
+        return sample != null ? sample.data : null;
+    }
+
+    (:nohistory)
+    private function historyValue(kind as Number) as Numeric? {
+        return null;
+    }
+
+    //! Temperature and sun times from the weather the phone last sent.
+    (:weather)
+    private function weatherValue(kind as Number) as Numeric? {
+        var conditions = Weather.getCurrentConditions();
+        if (conditions == null) {
+            return null;
+        }
+        if (kind == K_TEMPERATURE) {
+            return conditions.temperature;
+        }
+        var position = conditions.observationLocationPosition;
+        if (position == null) {
+            return null;
+        }
+        var now = Time.now();
+        var moment = kind == K_SUNRISE
+            ? Weather.getSunrise(position, now) : Weather.getSunset(position, now);
+        if (moment == null) {
+            return null;
+        }
+        var at = Gregorian.info(moment, Time.FORMAT_SHORT);
+        return at.hour * 3600 + at.min * 60;
+    }
+
+    (:noweather)
+    private function weatherValue(kind as Number) as Numeric? {
+        return null;
+    }
+
+    (:history)
+    private function recoveryMinutes() as Numeric? {
+        var hours = ActivityMonitor.getInfo().timeToRecovery;
+        return hours != null ? hours * 60 : null;
+    }
+
+    (:nohistory)
+    private function recoveryMinutes() as Numeric? {
+        return null;
+    }
+
+    (:nocomplications)
     private function subscribe() as Void {
-        var types = [] as Array<Complications.Type>;
-        addComplicationTypes(types, Config.v[Config.LEFT]);
-        addComplicationTypes(types, Config.v[Config.RIGHT]);
+        _fallbacks = {};
+    }
+
+    //! Subscribe to the complications the current settings need.
+    (:complications)
+    private function subscribe() as Void {
+        _fallbacks = {};
+        var kinds = [] as Array<Number>;
+        addKinds(kinds, Config.v[Config.LEFT]);
+        addKinds(kinds, Config.v[Config.RIGHT]);
         if (Config.v[Config.PANEL] == Config.P_BODY_BATTERY) {
-            types.add(Complications.COMPLICATION_TYPE_BODY_BATTERY);
+            kinds.add(K_BODY_BATTERY);
         }
 
         _complications = {};
         Complications.unsubscribeFromAllUpdates();
-        if (types.size() == 0) {
+        if (kinds.size() == 0) {
             return;
         }
         Complications.registerComplicationChangeCallback(method(:onComplicationChanged));
-        for (var i = 0; i < types.size(); i++) {
-            var id = new Complications.Id(types[i]);
+        for (var i = 0; i < kinds.size(); i++) {
+            var type = complicationType(kinds[i]);
+            var id = new Complications.Id(type);
             try {
-                _complications[types[i] as Number] = Complications.getComplication(id).value;
+                _complications[type as Number] = Complications.getComplication(id).value;
                 Complications.subscribeToUpdates(id);
             } catch (e) {
-                // not available on this watch: the field shows "--"
+                // not available on this watch: the fallback is used
             }
         }
     }
 
-    private function addComplicationTypes(types as Array<Complications.Type>, field as Number) as Void {
+    (:complications)
+    private function addKinds(kinds as Array<Number>, field as Number) as Void {
         if (field == Config.F_BODY_BATTERY) {
-            types.add(Complications.COMPLICATION_TYPE_BODY_BATTERY);
+            kinds.add(K_BODY_BATTERY);
         } else if (field == Config.F_STRESS) {
-            types.add(Complications.COMPLICATION_TYPE_STRESS);
+            kinds.add(K_STRESS);
         } else if (field == Config.F_SUN) {
-            types.add(Complications.COMPLICATION_TYPE_SUNRISE);
-            types.add(Complications.COMPLICATION_TYPE_SUNSET);
+            kinds.add(K_SUNRISE);
+            kinds.add(K_SUNSET);
         } else if (field == Config.F_TEMPERATURE) {
-            types.add(Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE);
+            kinds.add(K_TEMPERATURE);
         } else if (field == Config.F_ALTITUDE) {
-            types.add(Complications.COMPLICATION_TYPE_ALTITUDE);
+            kinds.add(K_ALTITUDE);
         } else if (field == Config.F_RECOVERY) {
-            types.add(Complications.COMPLICATION_TYPE_RECOVERY_TIME);
+            kinds.add(K_RECOVERY);
         }
     }
 
+    (:complications)
     public function onComplicationChanged(id as Complications.Id) as Void {
         try {
             _complications[id.getType() as Number] = Complications.getComplication(id).value;
         } catch (e) {
             // complication went away: keep the last value
         }
-    }
-
-    private function complicationNumber(type as Complications.Type) as Numeric? {
-        var value = _complications.get(type as Number);
-        if (value instanceof Number || value instanceof Float
-                || value instanceof Long || value instanceof Double) {
-            return value;
-        }
-        return null;
     }
 }
 

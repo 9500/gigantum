@@ -3,7 +3,7 @@
 
 Everything is specified for a 240 pixel screen, the size of the watches the
 original face ran on, in the pixel values measured from it, and scaled from
-there to the other screen sizes. For every supported screen this writes:
+there to the other screen sizes (156 to 466 pixels). For every supported screen this writes:
 
 * time fonts - the giant digits, drawn by tools/digits.py. There are six: a
   narrower cut used with the ":" separator and a wider one used without it,
@@ -36,11 +36,26 @@ TEXT_WEIGHT = 700
 
 BASE = 240      # all measurements below are pixels on a 240 px screen
 
-# Screen size -> resource directory (the fenix 7 at 260 px is the default).
+# Layout size -> resource directory. The layout is a square as wide as the shorter side
+# of the screen; the face centres it on screens that are not square. The fenix 7 at 260 px
+# is the default; the others are picked up through Connect IQ's resource qualifiers
+# (monkey.jungle points the square 240 px Venu Sq at the round 240 px set).
 SCREENS = {
+    156: "resources-semioctagon-163x156",
+    166: "resources-semioctagon-166x166",
+    176: "resources-semioctagon-176x176",
+    208: "resources-round-208x208",
+    218: "resources-round-218x218",
     240: "resources-round-240x240",
     260: "resources",
     280: "resources-round-280x280",
+    320: "resources-rectangle-320x360",
+    360: "resources-round-360x360",
+    390: "resources-round-390x390",
+    416: "resources-round-416x416",
+    448: "resources-rectangle-448x486",
+    454: "resources-round-454x454",
+    466: "resources-round-466x466",
 }
 
 # Time font id -> (digit height, digit width, stroke width, wide cut). The original has a

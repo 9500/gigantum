@@ -1,0 +1,17 @@
+info face="Gigantum Icons" size=57 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=57 base=57 scaleW=444 scaleH=115 pages=1 packed=0 alphaChnl=0 redChnl=0 greenChnl=0 blueChnl=0
+page id=0 file="Icons.png"
+chars count=13
+char id=66    x=31    y=0     width=30    height=40    xoffset=0     yoffset=0     xadvance=30    page=0  chnl=15
+char id=68    x=62    y=0     width=30    height=35    xoffset=0     yoffset=0     xadvance=30    page=0  chnl=15
+char id=72    x=104   y=0     width=24    height=21    xoffset=0     yoffset=14    xadvance=24    page=0  chnl=15
+char id=77    x=129   y=0     width=27    height=19    xoffset=0     yoffset=14    xadvance=27    page=0  chnl=15
+char id=80    x=0     y=58    width=173   height=57    xoffset=0     yoffset=0     xadvance=173   page=0  chnl=15
+char id=82    x=253   y=0     width=17    height=24    xoffset=0     yoffset=11    xadvance=17    page=0  chnl=15
+char id=83    x=175   y=0     width=25    height=23    xoffset=0     yoffset=12    xadvance=25    page=0  chnl=15
+char id=85    x=201   y=0     width=25    height=23    xoffset=0     yoffset=12    xadvance=25    page=0  chnl=15
+char id=86    x=227   y=0     width=25    height=23    xoffset=0     yoffset=12    xadvance=25    page=0  chnl=15
+char id=90    x=157   y=0     width=17    height=28    xoffset=0     yoffset=9     xadvance=17    page=0  chnl=15
+char id=98    x=0     y=0     width=30    height=40    xoffset=0     yoffset=0     xadvance=30    page=0  chnl=15
+char id=111   x=93    y=0     width=10    height=10    xoffset=0     yoffset=18    xadvance=10    page=0  chnl=15
+char id=112   x=271   y=0     width=173   height=57    xoffset=0     yoffset=0     xadvance=173   page=0  chnl=15

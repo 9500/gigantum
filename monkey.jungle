@@ -1,1 +1,63 @@
 project.manifest = manifest.xml
+
+# The Venu Sq has a square 240 px screen: it uses the fonts and layout of the round 240 px watches.
+venusq.resourcePath = $(venusq.resourcePath);resources-round-240x240
+venusqm.resourcePath = $(venusqm.resourcePath);resources-round-240x240
+
+# Code that needs something a watch does not have is left out of its build. Every such piece
+# comes in two versions, marked with one of these annotations in the source:
+#   complications / nocomplications   Toybox.Complications (API 4.2)
+#   history / nohistory               Body Battery, stress and recovery time without complications (API 3.3)
+#   weather / noweather               temperature and sun times without complications (API 3.3)
+#   subscreen / nosubscreen           a small second display in a corner of the screen (Instinct family)
+base.excludeAnnotations = nocomplications;nohistory;noweather;subscreen
+
+# Watches with a second display
+descentg1.excludeAnnotations = complications;nohistory;noweather;nosubscreen
+instinct2.excludeAnnotations = complications;nohistory;noweather;nosubscreen
+instinct2s.excludeAnnotations = complications;nohistory;noweather;nosubscreen
+instinct2x.excludeAnnotations = complications;nohistory;noweather;nosubscreen
+instinct3solar45mm.excludeAnnotations = nocomplications;nohistory;noweather;nosubscreen
+instinctcrossover.excludeAnnotations = complications;nohistory;noweather;nosubscreen
+instincte40mm.excludeAnnotations = nocomplications;nohistory;noweather;nosubscreen
+instincte45mm.excludeAnnotations = nocomplications;nohistory;noweather;nosubscreen
+
+# Watches with API 3.3 or 3.4
+descentmk2.excludeAnnotations = complications;nohistory;noweather;subscreen
+descentmk2s.excludeAnnotations = complications;nohistory;noweather;subscreen
+enduro.excludeAnnotations = complications;nohistory;noweather;subscreen
+fenix6.excludeAnnotations = complications;nohistory;noweather;subscreen
+fenix6pro.excludeAnnotations = complications;nohistory;noweather;subscreen
+fenix6s.excludeAnnotations = complications;nohistory;noweather;subscreen
+fenix6spro.excludeAnnotations = complications;nohistory;noweather;subscreen
+fenix6xpro.excludeAnnotations = complications;nohistory;noweather;subscreen
+fr245.excludeAnnotations = complications;nohistory;noweather;subscreen
+fr245m.excludeAnnotations = complications;nohistory;noweather;subscreen
+fr55.excludeAnnotations = complications;nohistory;noweather;subscreen
+fr745.excludeAnnotations = complications;nohistory;noweather;subscreen
+fr945.excludeAnnotations = complications;nohistory;noweather;subscreen
+fr945lte.excludeAnnotations = complications;nohistory;noweather;subscreen
+legacyherocaptainmarvel.excludeAnnotations = complications;nohistory;noweather;subscreen
+legacyherofirstavenger.excludeAnnotations = complications;nohistory;noweather;subscreen
+legacysagadarthvader.excludeAnnotations = complications;nohistory;noweather;subscreen
+legacysagarey.excludeAnnotations = complications;nohistory;noweather;subscreen
+marqadventurer.excludeAnnotations = complications;nohistory;noweather;subscreen
+marqathlete.excludeAnnotations = complications;nohistory;noweather;subscreen
+marqaviator.excludeAnnotations = complications;nohistory;noweather;subscreen
+marqcaptain.excludeAnnotations = complications;nohistory;noweather;subscreen
+marqcommander.excludeAnnotations = complications;nohistory;noweather;subscreen
+marqdriver.excludeAnnotations = complications;nohistory;noweather;subscreen
+marqexpedition.excludeAnnotations = complications;nohistory;noweather;subscreen
+marqgolfer.excludeAnnotations = complications;nohistory;noweather;subscreen
+venu.excludeAnnotations = complications;nohistory;noweather;subscreen
+venusq.excludeAnnotations = complications;nohistory;noweather;subscreen
+venusqm.excludeAnnotations = complications;nohistory;noweather;subscreen
+vivoactive4.excludeAnnotations = complications;nohistory;noweather;subscreen
+vivoactive4s.excludeAnnotations = complications;nohistory;noweather;subscreen
+
+# Watches with API 3.0 to 3.2, and the Venu Mercedes-Benz Collection
+approachs62.excludeAnnotations = complications;history;weather;subscreen
+d2air.excludeAnnotations = complications;history;weather;subscreen
+venud.excludeAnnotations = complications;history;weather;subscreen
+vivoactive3mlte.excludeAnnotations = complications;history;weather;subscreen
+vivolife.excludeAnnotations = complications;history;weather;subscreen
