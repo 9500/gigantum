@@ -19,6 +19,10 @@
         <settingConfig type="boolean" />
     </setting>
 
+    <setting propertyKey="@Properties.AntiAlias" title="@Strings.AntiAliasTitle">
+        <settingConfig type="boolean" />
+    </setting>
+
     <setting propertyKey="@Properties.Background" title="@Strings.BackgroundTitle">
         <settingConfig type="list">
             <listEntry value="0">@Strings.ColorBlack</listEntry>

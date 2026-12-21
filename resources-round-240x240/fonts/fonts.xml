@@ -7,6 +7,12 @@
         <font id="TimeWS" filename="TimeWS.fnt" filter="0123456789:" />
         <font id="TimeWM" filename="TimeWM.fnt" filter="0123456789:" />
         <font id="TimeWL" filename="TimeWL.fnt" filter="0123456789:" />
+        <font id="TimeNSAA" filename="TimeNSAA.fnt" antialias="true" filter="0123456789:" />
+        <font id="TimeNMAA" filename="TimeNMAA.fnt" antialias="true" filter="0123456789:" />
+        <font id="TimeNLAA" filename="TimeNLAA.fnt" antialias="true" filter="0123456789:" />
+        <font id="TimeWSAA" filename="TimeWSAA.fnt" antialias="true" filter="0123456789:" />
+        <font id="TimeWMAA" filename="TimeWMAA.fnt" antialias="true" filter="0123456789:" />
+        <font id="TimeWLAA" filename="TimeWLAA.fnt" antialias="true" filter="0123456789:" />
         <font id="Text" filename="Text.fnt" antialias="true" />
         <font id="Icons" filename="Icons.fnt" antialias="true" />
     </fonts>

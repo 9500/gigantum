@@ -11,6 +11,7 @@ module Config {
         SIZE,
         COLON,
         LEADING_ZERO,
+        ANTIALIAS,
         BACKGROUND,
         HOURS,
         MINUTES,
@@ -62,12 +63,12 @@ module Config {
     }
 
     const KEYS = [
-        "TimeSize", "ShowColon", "LeadingZero", "Background", "HoursColor", "MinutesColor",
+        "TimeSize", "ShowColon", "LeadingZero", "AntiAlias", "Background", "HoursColor", "MinutesColor",
         "DateFormat", "LeftField", "RightField", "RightPanel", "BluetoothIcon", "ShowDnd"
     ] as Array<String>;
 
-    const DEFAULTS = [1, 0, 1, 0, 2, 7, 0, 1, 5, 1, 1, 1] as Array<Number>;
-    const MAXIMUMS = [2, 1, 1, 18, 18, 18, 5, 16, 16, 5, 2, 1] as Array<Number>;
+    const DEFAULTS = [1, 0, 1, 0, 0, 2, 7, 0, 1, 5, 1, 1, 1] as Array<Number>;
+    const MAXIMUMS = [2, 1, 1, 1, 18, 18, 18, 5, 16, 16, 5, 2, 1] as Array<Number>;
 
     //! The fenix 7 screen shows 64 colors: every channel is 00, 55, AA or FF.
     const PALETTE = [
@@ -78,10 +79,10 @@ module Config {
     ] as Array<Number>;
 
     //! Current values, indexed by setting id.
-    var v as Array<Number> = [1, 0, 1, 0, 2, 7, 0, 1, 5, 1, 1, 1] as Array<Number>;
+    var v as Array<Number> = [1, 0, 1, 0, 0, 2, 7, 0, 1, 5, 1, 1, 1] as Array<Number>;
 
     function isToggle(id as Number) as Boolean {
-        return id == COLON || id == LEADING_ZERO || id == DND;
+        return id == COLON || id == LEADING_ZERO || id == ANTIALIAS || id == DND;
     }
 
     //! Read every setting from Properties, falling back to the default for
@@ -132,7 +133,7 @@ module Config {
     function title(id as Number) as ResourceId {
         var titles = [
             Rez.Strings.TimeSizeTitle, Rez.Strings.ShowColonTitle, Rez.Strings.LeadingZeroTitle,
-            Rez.Strings.BackgroundTitle, Rez.Strings.HoursColorTitle, Rez.Strings.MinutesColorTitle,
+            Rez.Strings.AntiAliasTitle, Rez.Strings.BackgroundTitle, Rez.Strings.HoursColorTitle, Rez.Strings.MinutesColorTitle,
             Rez.Strings.DateFormatTitle, Rez.Strings.LeftFieldTitle, Rez.Strings.RightFieldTitle,
             Rez.Strings.RightPanelTitle, Rez.Strings.BluetoothIconTitle, Rez.Strings.ShowDndTitle
         ] as Array<ResourceId>;

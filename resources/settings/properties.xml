@@ -6,6 +6,7 @@
     <property id="TimeSize" type="number">1</property>
     <property id="ShowColon" type="boolean">false</property>
     <property id="LeadingZero" type="boolean">true</property>
+    <property id="AntiAlias" type="boolean">false</property>
     <property id="Background" type="number">0</property>
     <property id="HoursColor" type="number">2</property>
     <property id="MinutesColor" type="number">7</property>

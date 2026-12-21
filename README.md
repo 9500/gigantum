@@ -8,7 +8,8 @@ by Dmitry Irmetov, which was last updated in 2019 and does not support the fēni
 
 ## Features
 
-- Hours and minutes in separate colors, in three sizes, with or without a `:` separator and leading zero
+- Hours and minutes in separate colors, in three sizes, with or without a `:` separator and leading zero,
+  with crisp or anti-aliased digits
 - 19 colors to choose from for the background, the hours and the minutes
 - Date in six formats
 - Two data fields below the time: steps, calories, distance (miles or km), battery level,
@@ -52,16 +53,16 @@ python3 tools/make_fonts.py .                   # regenerate fonts and layout fo
 python3 tools/preview.py . preview.png 260      # draw the face without the simulator
 ```
 
-- `tools/digit_outlines.json` and `tools/digits.py` hold the time digits as outlines and
-  rasterise them at any size.
+- `tools/znamenke.svg` is the drawing of the time digits (at the size of the fenix 7's medium
+  wide font, 48 x 125 pixels a digit). `tools/digits.py` reads it and rasterises the digits
+  at any size. Edit the drawing and run `make_fonts.py` to change the digits.
 - `tools/make_fonts.py` writes the time, text and icon fonts and `layout.json`.
 - `tools/preview.py` is a Python port of the drawing in `source/GigantumView.mc`.
 
 ## Credits
 
 - The design, including the shapes of the time digits, is that of Gigantus by Dmitry Irmetov.
-  The digit outlines were traced from published screenshots of it; no code or files from
-  Gigantus are used. This project is not affiliated with its author or with Garmin.
+  The digits are drawn in `tools/znamenke.svg`; no code or files from Gigantus are used. This project is not affiliated with its author or with Garmin.
 - Text is set in [Roboto Condensed](https://fonts.google.com/specimen/Roboto+Condensed),
   licensed under the SIL Open Font License (`tools/fonts/robotocondensed/OFL.txt`).
 

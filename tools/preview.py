@@ -73,7 +73,7 @@ def gap_before(layout, prev, ch, wide):
 def render(project, screen=260, *, size=1, colon=False, leading_zero=True, background=BLACK,
            hours=LGRAY, minutes=AMBER, hour=18, minute=10, date="MON, OCT 22",
            left=(None, "11.2Mi"), right=(None, "12Fl"), panel=("H", "80"),
-           dnd=True, bluetooth=True, bt_alert=False, mask=True, quantise=True):
+           dnd=True, bluetooth=True, bt_alert=False, antialias=False, mask=True, quantise=True):
     fonts_dir = os.path.join(project, SCREENS[screen], "fonts")
     L = read_layout(project, screen)
     w = h = screen
@@ -85,7 +85,7 @@ def render(project, screen=260, *, size=1, colon=False, leading_zero=True, backg
     d = ImageDraw.Draw(img)
 
     fid = TIME_FONTS[(0 if colon else 3) + size]
-    time_font = BitmapFont(fonts_dir, "Time" + fid, False)
+    time_font = BitmapFont(fonts_dir, "Time" + fid + ("AA" if antialias else ""), antialias)
     text_font = BitmapFont(fonts_dir, "Text", True)
     icon_font = BitmapFont(fonts_dir, "Icons", True)
     base = L["text_base"]
@@ -204,6 +204,8 @@ VARIANTS = [
     ("Large + separator, widest time",
      dict(size=2, colon=True, hour=20, minute=8, left=(None, "2150Cal"),
           right=(None, "12d"), panel=(None, "100%"))),
+    ("Anti-aliased digits",
+     dict(hour=23, minute=47, antialias=True)),
     ("Status bar off, one field",
      dict(hours=LGRAY, minutes=AMBER, hour=11, minute=11, left=None,
           right=(None, "4\u00b0"), panel=None, bluetooth=False)),

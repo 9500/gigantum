@@ -6,8 +6,8 @@ char id=48    x=0     y=0     width=51    height=134   xoffset=0     yoffset=0  
 char id=49    x=52    y=0     width=48    height=134   xoffset=0     yoffset=0     xadvance=48    page=0  chnl=15
 char id=50    x=101   y=0     width=51    height=134   xoffset=0     yoffset=0     xadvance=51    page=0  chnl=15
 char id=51    x=153   y=0     width=51    height=134   xoffset=0     yoffset=0     xadvance=51    page=0  chnl=15
-char id=52    x=205   y=0     width=56    height=134   xoffset=0     yoffset=0     xadvance=56    page=0  chnl=15
-char id=53    x=262   y=0     width=48    height=134   xoffset=0     yoffset=0     xadvance=48    page=0  chnl=15
+char id=52    x=205   y=0     width=55    height=134   xoffset=0     yoffset=0     xadvance=55    page=0  chnl=15
+char id=53    x=261   y=0     width=49    height=134   xoffset=0     yoffset=0     xadvance=49    page=0  chnl=15
 char id=54    x=311   y=0     width=51    height=134   xoffset=0     yoffset=0     xadvance=51    page=0  chnl=15
 char id=55    x=363   y=0     width=51    height=134   xoffset=0     yoffset=0     xadvance=51    page=0  chnl=15
 char id=56    x=415   y=0     width=51    height=134   xoffset=0     yoffset=0     xadvance=51    page=0  chnl=15

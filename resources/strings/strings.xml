@@ -6,6 +6,7 @@
     <string id="TimeSizeTitle">Time size</string>
     <string id="ShowColonTitle">Separator (:)</string>
     <string id="LeadingZeroTitle">Leading zero</string>
+    <string id="AntiAliasTitle">Anti-aliasing</string>
     <string id="BackgroundTitle">Background</string>
     <string id="HoursColorTitle">Hours color</string>
     <string id="MinutesColorTitle">Minutes color</string>

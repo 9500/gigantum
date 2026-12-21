@@ -126,7 +126,7 @@ class GigantumView extends WatchUi.WatchFace {
         var colon = s[Config.COLON] == 1;
         var fontIndex = (colon ? 0 : 3) + s[Config.SIZE];
         var perFont = L_FONTS + 3 * fontIndex;
-        var timeFont = loadTimeFont(fontIndex);
+        var timeFont = loadTimeFont(fontIndex + (s[Config.ANTIALIAS] == 1 ? 6 : 0));
         var textFont = loadTextFont();
         var iconFont = loadIconFont();
         var left = Graphics.TEXT_JUSTIFY_LEFT;
@@ -219,24 +219,18 @@ class GigantumView extends WatchUi.WatchFace {
         return table;
     }
 
-    //! index: 0-2 narrow cut small/medium/large, 3-5 wide cut.
+    //! index: 0-2 narrow cut small/medium/large, 3-5 wide cut; 6-11 the same, anti-aliased.
     private function loadTimeFont(index as Number) as FontType {
         var font = _timeFont;
         if (font == null || index != _timeFontIndex) {
-            var id = Rez.Fonts.TimeNS;
-            if (index == 1) {
-                id = Rez.Fonts.TimeNM;
-            } else if (index == 2) {
-                id = Rez.Fonts.TimeNL;
-            } else if (index == 3) {
-                id = Rez.Fonts.TimeWS;
-            } else if (index == 4) {
-                id = Rez.Fonts.TimeWM;
-            } else if (index == 5) {
-                id = Rez.Fonts.TimeWL;
-            }
+            var ids = [
+                Rez.Fonts.TimeNS, Rez.Fonts.TimeNM, Rez.Fonts.TimeNL,
+                Rez.Fonts.TimeWS, Rez.Fonts.TimeWM, Rez.Fonts.TimeWL,
+                Rez.Fonts.TimeNSAA, Rez.Fonts.TimeNMAA, Rez.Fonts.TimeNLAA,
+                Rez.Fonts.TimeWSAA, Rez.Fonts.TimeWMAA, Rez.Fonts.TimeWLAA
+            ] as Array<ResourceId>;
             _timeFont = null;       // let go of the old one before loading the next
-            font = WatchUi.loadResource(id) as FontType;
+            font = WatchUi.loadResource(ids[index]) as FontType;
             _timeFont = font;
             _timeFontIndex = index;
         }

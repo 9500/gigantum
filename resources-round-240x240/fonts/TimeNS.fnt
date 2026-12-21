@@ -1,15 +1,15 @@
 info face="Gigantum TimeNS" size=96 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
-common lineHeight=96 base=96 scaleW=368 scaleH=96 pages=1 packed=0 alphaChnl=0 redChnl=0 greenChnl=0 blueChnl=0
+common lineHeight=96 base=96 scaleW=372 scaleH=96 pages=1 packed=0 alphaChnl=0 redChnl=0 greenChnl=0 blueChnl=0
 page id=0 file="TimeNS.png"
 chars count=11
 char id=48    x=0     y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
-char id=49    x=36    y=0     width=31    height=96    xoffset=0     yoffset=0     xadvance=31    page=0  chnl=15
-char id=50    x=68    y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
-char id=51    x=104   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
-char id=52    x=140   y=0     width=37    height=96    xoffset=0     yoffset=0     xadvance=37    page=0  chnl=15
-char id=53    x=178   y=0     width=33    height=96    xoffset=0     yoffset=0     xadvance=33    page=0  chnl=15
-char id=54    x=212   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
-char id=55    x=248   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
-char id=56    x=284   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
-char id=57    x=320   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
-char id=58    x=356   y=0     width=12    height=96    xoffset=0     yoffset=0     xadvance=12    page=0  chnl=15
+char id=49    x=36    y=0     width=33    height=96    xoffset=0     yoffset=0     xadvance=33    page=0  chnl=15
+char id=50    x=70    y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
+char id=51    x=106   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
+char id=52    x=142   y=0     width=38    height=96    xoffset=0     yoffset=0     xadvance=38    page=0  chnl=15
+char id=53    x=181   y=0     width=34    height=96    xoffset=0     yoffset=0     xadvance=34    page=0  chnl=15
+char id=54    x=216   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
+char id=55    x=252   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
+char id=56    x=288   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
+char id=57    x=324   y=0     width=35    height=96    xoffset=0     yoffset=0     xadvance=35    page=0  chnl=15
+char id=58    x=360   y=0     width=12    height=96    xoffset=0     yoffset=0     xadvance=12    page=0  chnl=15
